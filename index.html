@@ -456,6 +456,7 @@ const UI = { view:'geral', rkSec:'todos', rkOrd:'melhor', rkPoucas:false, cmTipo
 /* =====================================================================
    Leitura
    ===================================================================== */
+const PASTA_DEPOIMENTOS = 'https://drive.google.com/drive/folders/1EZ5lXdY_ll5rGppVEqokFeBxnk2t1ltT';
 const K_SENHA = 'wk26-painel-senha';
 const guarda = {
   get(){ try { return localStorage.getItem(K_SENHA) || ''; } catch(e){ return ''; } },
@@ -1002,7 +1003,7 @@ function abrirPessoa(id){
     if (it.sec !== secAt) { secAt = it.sec; notasHTML += `<div class="day">${esc(SEC_T[it.sec])}</div>`; }
     notasHTML += `<div class="resp-i">${notaHTML(p.notas[it.col] || null, true, 0)}<div class="rt"><b><button data-item="${esc(it.col)}" style="border:0;background:none;padding:0;font-weight:600;text-align:left">${esc(nomeItem(it))}</button></b>${p.coments[it.col] ? `<p>${esc(p.coments[it.col])}</p>` : ''}</div></div>`;
   });
-  const dep = p.dep ? (/^https?:\/\//.test(p.dep) ? `<a class="vid" href="${esc(p.dep)}" target="_blank" rel="noopener">▶ Ver depoimento em vídeo</a>` : `<span class="tag">Depoimento: ${esc(p.dep)}</span>`)
+  const dep = p.dep ? `<a class="vid" href="${PASTA_DEPOIMENTOS}" target="_blank" rel="noopener">Abrir pasta dos depoimentos no Drive</a>`
     + (p.autoriza ? ` <span class="tag ${/^sim/i.test(p.autoriza) ? '' : 'warn'}">${/^sim/i.test(p.autoriza) ? 'Pode divulgar' : 'Só para a organização'}</span>` : '') : '';
   abrirModal(`<div class="m-h"><span class="av" style="width:54px;height:54px;font-size:18px">${esc(iniciais(p.nome))}</span><div><h3 id="modal-t">${esc(p.nome)}</h3><p>${ns.length} ${ns.length === 1 ? 'nota' : 'notas'} · média ${fmt(m)}</p></div></div>
   <div class="kv">${kv}</div>${dep}
